@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmo · 자료 지도</title>
+<link rel="icon" type="image/svg+xml" href="/static/icons/cosmo.svg"><link rel="stylesheet" href="/static/base.css"><link rel="stylesheet" href="/static/workspace.css">
+<div class="shell"><script src="/static/navigation.js"></script>
+<main class="main">
+<header class="page-head"><div><span id="counts" class="eyebrow" role="status"></span><h1>자료 지도</h1></div><div class="tools"><form id="query" class="inline-form" role="search"><label class="field">공간 검색 <input id="q" type="search"></label><button type="submit">검색</button><button type="button" id="clear">지우기</button></form></div></header>
+<nav id="crumbs" class="actions map-tabs" aria-label="분류"></nav>
+<section id="stage" aria-label="자료 공간"><div class="bar"><button id="back">이전</button><button id="home">전체 보기</button><button id="cancel" disabled>이동 취소</button><span class="gap"></span>
+<button id="display">목록 보기</button><button id="front">정면</button><button id="depth">깊이 보기</button><button id="full">전체 화면</button>
+<button id="near" aria-label="확대">＋</button><button id="far" aria-label="축소">−</button></div>
+<p id="reason" role="status"></p><div class="map-view"><canvas id="canvas" tabindex="0" aria-label="자료 공간. 같은 자료는 아래 목록에서도 열 수 있습니다."></canvas>
+<aside class="card map-summary" aria-labelledby="detail-title"><h2 id="detail-title">선택 자료</h2><p id="detail-status"></p><p id="detail-preview"></p><p id="detail-summary"></p><details id="detail-extra" hidden><summary>연결 이유</summary><p id="detail-reasons"></p></details><button id="show-selection" hidden>선택 자료를 가리는 필터 해제</button><p id="selection-path"></p><a class="pill" id="selection-open" hidden>원문 열기</a></aside></div>
+<div id="fallback"></div><p id="selection" aria-live="polite"></p><div class="legend-key" aria-label="선 종류"><span><i class="ref"></i>명시적 참조 (화살표)</span><span><i class="member"></i>분류 소속</span><span><i class="sim"></i>유사성 추정 (점선)</span><span>거리는 의미가 아닌 배치</span></div>
+</section>
+
+<div class="map-cols map-columns"><section class="card map-detail" aria-labelledby="rel-h"><header><h2 id="rel-h">관계</h2></header><div class="fields"><label>범위 <select id="scope"><option value="selected">선택 자료</option><option value="all">전체</option></select></label>
+<label>유형 <select id="kind"><option value="">모든 관계</option><option value="membership">분류 소속</option><option value="reference">명시적 참조</option><option value="similar">유사성 추정</option></select></label></div>
+<ul id="edges"></ul><p id="edge-count" class="muted"></p><div class="actions"><button id="more">관계 더 보기</button></div><p id="proof" role="status"></p></section>
+<section id="directory" class="card"><header><h2>자료 목록</h2><span class="muted">3D와 같은 내용</span></header><ul id="docs"></ul><div class="actions"><button id="more-docs">자료 더 보기</button></div></section></div>
+<div class="grid c2"><details class="panel" open><summary>표시 설정</summary><div id="legend"></div><p id="format-legend" aria-label="문서 형식 범례"></p><div class="actions"><button id="reveal">모두 표시</button></div></details>
+<section class="card" id="group-section"><h2>하위 분류</h2><div id="groups"></div></section></div>
+<details class="panel" id="camera-tools"><summary>카메라와 표시 설정<span class="hint">자동 회전·자유 이동·재배치</span></summary><div class="actions"><button id="rotate" aria-pressed="false">자동 회전</button>
+<label class="check">속도 <input type="range" id="speed" min="1" max="8" value="3"></label>
+<button id="free">자유 이동 시작</button><button id="stop">이동 정지</button></div>
+<div class="actions"><span id="directions" class="actions"></span></div><label class="check"><input type="checkbox" id="reduce">움직임 줄이기</label>
+<div class="actions"><button id="rearrange">전체 재배치</button><button id="undo">재배치 되돌리기</button></div></details>
+</main></div><dialog id="map-original" aria-labelledby="map-original-title"><form method="dialog"><button autofocus>← 지도로 돌아가기</button></form><h2 id="map-original-title"></h2><p id="original-state" role="status"></p><div id="original-blocks"></div><a class="pill" id="full-original">원문 상세 보기</a></dialog><script defer src="/static/vendor/three.min.js"></script><script type="module" src="/static/space.mjs"></script></html>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmo · 자료 검색</title>
+<link rel="icon" type="image/svg+xml" href="/static/icons/cosmo.svg"><link rel="stylesheet" href="/static/base.css"><link rel="stylesheet" href="/static/workspace.css"><link rel="stylesheet" href="/static/search.css">
+<div class="shell"><script src="/static/navigation.js"></script>
+<main class="main search-page">
+<header class="page-head"><h1>자료 검색</h1></header>
+<form id="find" aria-label="로컬 문서 검색">
+<div class="search-bar"><label for="q" class="vh">검색어</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+<input id="q" name="q" type="search" autocomplete="off" placeholder="자료 검색"><button type="submit">검색</button></div>
+<div class="search-filters">
+<label>기간 <select id="period"><option value="">전체 기간</option><option value="7">최근 7일</option><option value="30">최근 30일</option><option value="term">지난 학기</option></select></label>
+<label>형식 <input name="format" placeholder="전체" list="file-formats" autocomplete="off"></label>
+<datalist id="file-formats"><option value="pdf"><option value="txt"><option value="docx"><option value="xlsx"><option value="pptx"><option value="html"></datalist>
+<label>분류 <input name="tag" placeholder="전체" autocomplete="off"></label>
+<button type="button" id="clear-filters" hidden>필터 지우기</button>
+<details class="filter-more"><summary>상세 조건</summary><div class="fields">
+<label>출처 <select name="origin"><option value="">전체</option><option value="file">파일</option><option value="link">공개 링크</option></select></label>
+<label>처리 상태 <select name="status"><option value="">전체</option><option value="ready">추출 완료</option><option value="partial">부분 추출</option><option value="failed">실패</option><option value="link_only">링크 전용</option></select></label>
+<label>묶음 <input name="bundle"></label><label>분류 축 <select name="axis"><option value="">전체</option><option value="document_kind">문서 종류</option><option value="topics">주제</option><option value="courses">수업</option><option value="projects">프로젝트</option></select></label><label>분류값 <input name="label"></label><label><input type="checkbox" name="unclassified" value="1">미분류만</label>
+<label><input type="checkbox" name="personal" value="1">내 정답·오답 기록 반영</label><label>자료 ID <input name="scope"></label><label><input type="checkbox" name="history" value="1">과거 버전 포함</label><label><input type="checkbox" name="derived" value="1">생성 정리문 포함</label>
+<label>날짜 기준 <select name="date_kind"><option value="collected">수집일</option><option value="document">문서일</option></select></label>
+
+<label>시작일 <input name="start" type="date"></label><label>종료일 <input name="end" type="date"></label></div>
+<div class="actions"><button type="reset">검색 조건 초기화</button><button type="button" id="sample">WPA2 검색</button></div></details></div></form>
+<div class="search-notice"><p id="message" role="status"></p><button type="button" hidden id="retry-search">다시 검색</button></div>
+<div class="search-layout"><section class="card" aria-label="검색 결과"><header><h2>일치 <span id="exact-count"></span></h2><span class="muted">유사 후보 <span id="similar-total"></span></span></header><ol id="exact" class="results"></ol>
+<details id="related" class="panel inset"><summary>의미가 유사한 후보</summary><p id="similar-count"></p><ol id="similar" class="results"></ol></details></section>
+<aside id="preview" class="card lunar" aria-labelledby="preview-heading" hidden>
+<button id="return-list" type="button">결과로 돌아가기</button><div class="preview-kicker"><h2 id="preview-heading">미리보기</h2><span id="match-kind"></span></div>
+<h3 id="title"></h3><p id="excerpt"></p><div class="actions preview-actions"><a id="open" class="pill primary">원문 열기</a><button type="button" id="wrong">오답 표시</button><button type="button" id="correct">정답 지정</button></div>
+<p class="preview-policy"><span id="preview-ai-status">AI 상태 확인 중</span> <a href="/static/settings.html">설정에서 보기</a></p>
+<p id="result-meta"></p><small id="preview-query"></small><div class="actions preview-secondary"><a id="open-map" class="pill" hidden>자료 지도에서 보기</a><button type="button" id="undo">검색 보정 해제</button></div>
+<div id="preview-proposals"></div></aside></div>
+<details class="panel" id="analysis"><summary>근거 AI 질문·전송 설정<span class="hint">전송 전 자료·세대를 직접 고릅니다</span></summary><p role="status" id="analysis-state"></p><p id="ai-status" role="status" class="note"></p>
+<button id="check-run" type="button" hidden>배경 분류 결과 확인</button><div class="grid c2"><div class="field"><label for="sources">전송 검토할 자료·세대</label><select id="sources" multiple></select></div>
+<div class="stack-col"><div class="actions"><button type="button" id="add-source">미리보기 자료 추가</button><button type="button" id="clear-sources">선택 비우기</button></div>
+<div class="fields"><label>전송할 블록 번호 <input id="range" placeholder="1, 2"></label><label><input type="checkbox" id="send-image"> 이번 요청에 선택한 이미지 원본 전체 포함</label></div></div></div><div class="field"><label for="question">질문</label><textarea id="question"></textarea></div><div class="actions"><button id="ask" type="button" class="primary">선택 자료에 질문</button>
+<button id="schedule" type="button">일정 분석</button><button id="summary" type="button">선택 자료 요약</button><button id="classify" type="button">선택 자료 분류</button><button id="background-classify" type="button">배경 분류 범위 검토</button></div>
+<form id="dispatch-review" class="panel inset" aria-label="AI 전송 미리보기" hidden>
+<p id="dispatch-budget" role="status"></p><details><summary>전송 본문과 지시문</summary><pre id="dispatch-content"></pre></details>
+<div class="actions"><button type="submit">확인한 범위 전송</button><button id="cancel-review" type="button">취소</button></div></form>
+<div class="actions"><button id="disconnect" type="button">연결 해제·권한 철회</button><button id="pause" type="button">AI 일시 정지</button><button id="resume" type="button">수동 재개</button></div></details>
+<details id="history-toggle" class="panel"><summary>답변 이력</summary><ul id="answers" class="rows"></ul></details></main></div><script type="module" src="/static/search.mjs"></script></html>

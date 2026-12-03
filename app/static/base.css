@@ -1,0 +1,246 @@
+/* Cosmo V5 × 모션 통합안. 한글은 설치된 글꼴로, 워드마크와 숫자는 동봉한 Space Grotesk로 표시한다. */
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url("/static/fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 600; font-display: swap; src: url("/static/fonts/space-grotesk-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url("/static/fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+:root {
+  --paper: #07080f;          /* 바깥 바탕 */
+  --ink: #eef0ff;            /* 본문 글자 */
+  --accent: #8e7cff;         /* 선택·주 동작 (보라) */
+  --space: 0.75rem;
+  --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --d1: 120ms;
+  --d2: 200ms;
+  --d3: 320ms;
+  --d4: 480ms;
+  --d5: 900ms;
+  --es: cubic-bezier(.2, 0, 0, 1);
+  --ex: cubic-bezier(.4, 0, 1, 1);
+  --eo: cubic-bezier(.3, 0, .1, 1);
+  --motion: var(--d1);
+  --dialog-fade: var(--d2);
+  --press-scale: .97;
+
+  --frame: #0d1020;          /* 앱 프레임 */
+  --card: #141831;           /* 카드 */
+  --card-2: #1c2142;         /* 선택된 줄·현재 메뉴 */
+  --field: #10142a;          /* 입력칸 */
+  --line: #22284a;           /* 구분선 */
+  --line-2: #2e3560;         /* 버튼 테두리 */
+  --muted: #a3a9cc;          /* 보조 글자 (카드 위 대비 7.5:1) */
+  --accent-2: #b3a8ff;       /* 보라 글자·점선 */
+  --on-accent: #0b0a1f;      /* 보라 위 글자 */
+  --warm: #ffb27a;           /* 마감·AI 추정·경고 */
+  --warm-2: #ffc49a;
+  --warm-ground: #1f150e;
+  --warm-line: #6b4a1f;
+  --mint: #5be3c2;           /* 완료 (v1 민트 유지) */
+  --gold: #f2c66d;           /* 관측광: Lens가 만든 것에만 (작업 면 위 10.9:1) */
+  --gold-d: #6b4a00;         /* 관측광 · 원문 면 위 (5.9:1) */
+  --gold-ground: #1d1810;
+  --gold-line: #5a4a20;
+  --mint-ground: #0c1f1c;
+  --mint-line: #1f5a4c;
+  --input-border: #6b72a8;
+  --font-wm: "Space Grotesk", var(--font);
+  --lunar: #fbfbfd;          /* 읽기 전용 밝은 원문 면 */
+  --lunar-ink: #14162a;
+  --lunar-muted: #4a4f6e;
+  --lunar-link: #4b3cc4;
+  --radius: 24px;
+  --radius-s: 12px;
+  --radius-m: 18px;
+  --radius-shell: 28px;
+  --shadow: 0 18px 40px -28px rgba(0, 0, 0, .8);
+}
+/* 시험 조립(probes/alternate.css)과 같은 방식으로 표현만 바꾸는 밝은 변형 */
+[data-style="alternate"] {
+  --paper: #f2f3f8;
+  --ink: #14162b;
+  --accent: #5a49e0;
+  --space: 1rem;
+  --frame: #ffffff;
+  --card: #f6f6fb;
+  --card-2: #ecebfb;
+  --field: #ffffff;
+  --line: #e1e3ee;
+  --line-2: #c9ccdd;
+  --muted: #5d6283;
+  --accent-2: #4a3bc9;
+  --on-accent: #ffffff;
+  --input-border: #737798;
+  --gold-ground: #fff4d8;
+  --gold-line: #9d782a;
+  --mint-ground: #e3f4ef;
+  --mint-line: #638e82;
+  --warm-ground: #fff1e7;
+  --warm-line: #a87752;
+  --warm: #a9461a;
+  --warm-2: #a9461a;
+  --mint: #0f7a62;
+  --gold: #8a5d00;
+  --gold-d: #6b4a00;
+}
+html { color-scheme: dark; }
+/* 클래스의 display 지정이 hidden 속성을 덮지 않도록 (자바스크립트가 hidden으로 상태를 바꾼다) */
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: .875rem;
+  line-height: 1.57143;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: 3rem; line-height: 1.10417; font-weight: 500; letter-spacing: -.02em; }
+h2 { font-size: 1.125rem; line-height: 1.44444; font-weight: 700; }
+h3 { font-size: 1.0625rem; line-height: 1.41176; font-weight: 700; }
+small { font-size: .8125rem; }
+p { margin: 0; }
+a { color: var(--accent-2); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+small, .muted { color: var(--muted); }
+
+/* 기본 조작부: 버튼은 알약형, 높이 44px 이상(터치 영역) */
+button, input, select, textarea, [role="status"] { font: inherit; color: inherit; }
+button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  font-weight: 700;
+  font-size: .875rem;
+  cursor: pointer;
+  transition: border-color var(--d1) var(--es), background-color var(--d1) var(--es), transform var(--d1) var(--es);
+}
+button:hover:not(:disabled) { border-color: var(--accent-2); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button[type="submit"], button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--input-border);
+  background: var(--field);
+  max-width: 100%;
+}
+textarea { min-height: 7rem; resize: vertical; width: 100%; }
+input[type="checkbox"], input[type="radio"] { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); margin: 0; }
+input[type="range"] { accent-color: var(--accent); }
+::placeholder { color: var(--muted); }
+[role="status"]:empty { display: none; }
+[role="status"] { color: var(--muted); font-size: .94rem; }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+button:active:not(:disabled), a.pill:active { transform: scale(var(--press-scale)); }
+:root[data-reduce-motion] {
+  --d1: 0ms; --d2: 0ms; --d3: 0ms; --d4: 0ms; --d5: 0ms;
+  --press-scale: 1; --dialog-fade: 120ms; scroll-behavior: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d1: 0ms; --d2: 0ms; --d3: 0ms; --d4: 0ms; --d5: 0ms;
+    --press-scale: 1; --dialog-fade: 120ms; scroll-behavior: auto;
+  }
+}
+
+/* 검색 화면 배치 (search.mjs가 .search-layout li p 안의 글자를 강조 표시함) */
+.search-layout { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:1.25rem; align-items:start; }
+.search-layout p { overflow-wrap:anywhere; }
+/* 검색 일치 = 보라 밑줄(통합 시안 규칙). 어두운 줄·밝은 미리보기 모두에서 읽히도록 옅은 보라 바탕 + 진한 글자 */
+::highlight(query) { background:#c9c1f2; color:#0d1020; text-decoration: underline; text-decoration-color:#4b398a; text-decoration-thickness:2px; }
+@media(max-width:56rem){.search-layout{grid-template-columns:1fr;gap:1rem}}
+
+dialog:modal {overscroll-behavior:contain}
+dialog::backdrop {overflow:hidden;overscroll-behavior:contain;background:rgba(3,4,10,.72)}
+
+/* Keep even a previously opened native dialog out of sight and out of the tab order. */
+html[data-session-covered] body > :not(#session-veil),
+html[data-session-covered] dialog:not(#session-veil),
+html[data-session-covered] [popover]:popover-open { display: none !important; }
+#session-veil { padding: 1rem 1.5rem; text-align: center; }
+#session-veil::backdrop { background: var(--paper); }
+#session-veil button { margin-top: .75rem; }
+
+/* A picker retains the native control's form value and keyboard behavior. */
+[data-style="alternate"] { color-scheme: light; }
+@supports (appearance: base-select) {
+  select:not([multiple]):not([size]), select:not([multiple]):not([size])::picker(select) { appearance: base-select; }
+  select:not([multiple]):not([size]) { display: inline-flex; align-items: center; justify-content: space-between; }
+  select::picker(select) {
+    color: var(--ink); background: var(--card); border: 1px solid var(--input-border);
+    border-radius: var(--radius-s); box-shadow: var(--shadow);
+    padding: 4px; margin-block: 4px; max-height: min(60dvh, 22rem);
+    min-width: min(10rem, 90vw); max-width: calc(100vw - 1rem); overflow-y: auto;
+  }
+  select:not([multiple]) option {
+    display: flex; align-items: center; gap: .5rem; box-sizing: border-box; min-height: 44px; padding: .5rem .7rem;
+    border-radius: 8px; background: var(--card); color: var(--ink); font: inherit;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  select:not([multiple]) option:checked { background: var(--card-2); font-weight: 650; }
+  select option::checkmark { color: var(--accent-2); }
+  select option:hover { background: var(--card-2); }
+  select option:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  select option:disabled { color: var(--muted); }
+}
+select[multiple] option { color: var(--ink); background: var(--card); padding: .5rem; }
+select[multiple] option:checked { background: var(--card-2); font-weight: 650; }
+select[multiple] option:checked::before { content: "✓ "; }
+details[open] > summary { color: var(--ink); }
+details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cosmo-picker[popover] {
+  position: fixed; inset: auto; margin: 0; box-sizing: border-box; padding: 4px;
+  background: var(--card); border: 1px solid var(--input-border); border-radius: var(--radius-s);
+  box-shadow: var(--shadow); color: var(--ink); font: inherit;
+  max-width: calc(100vw - 16px); max-height: min(60dvh, 25rem); overflow: auto;
+}
+.cosmo-picker[role=listbox] { width: 10rem; }
+.cosmo-picker [role=option] {
+  display: flex; align-items: center; min-height: 44px; padding: 0 .8rem; cursor: pointer; border-radius: 8px;
+}
+.cosmo-picker [role=option]:hover, .cosmo-picker [data-active], .cosmo-picker [aria-selected=true] { background: var(--card-2); }
+.cosmo-picker [data-active] { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cosmo-picker [role=option]::before { content: ""; width: 1.25em; color: var(--accent-2); }
+.cosmo-picker [role=option][aria-selected=true]::before { content: "✓"; }
+.date-field { position: relative; min-width: 0; }
+.date-field > label { display: grid; gap: .35rem; }
+.date-field input:is([type=date],[type=time]) { width: 100%; box-sizing: border-box; padding-inline-end: 46px; }
+.date-field input:is([type=date],[type=time])::-webkit-calendar-picker-indicator { display: none; }
+.date-field > .date-trigger {
+  position: absolute; bottom: 0; inset-inline-end: 0; width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center; color: var(--muted); border: 0; background: transparent;
+}
+.date-trigger::before { content: ""; width: 16px; height: 15px; border: 1.6px solid; border-top-width: 4px; border-radius: 3px; }
+.date-picker[popover] { width: min(22rem, calc(100vw - 16px)); padding: .6rem; }
+.date-head, .date-foot { display: flex; align-items: center; gap: .3rem; }
+.date-head input, .date-head select { width: auto; min-width: 0; flex: 1; text-align: center; padding-inline: .25rem; }
+.date-picker button { min-width: 0; min-height: 44px; padding: .2rem; color: var(--ink); background: transparent; border: 0; border-radius: 8px; }
+.date-picker button:hover { background: var(--card-2); }
+.date-picker button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.date-head button, .date-foot button { padding-inline: .7rem; }
+.date-head button { font-size: 1.4rem; }
+.date-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); margin-block: .5rem; text-align: center; }
+.date-grid > span { padding: .2rem; font-size: .8rem; color: var(--muted); }
+.date-grid button[aria-current=date] { text-decoration: underline; text-underline-offset: 3px; }
+.date-grid button[aria-pressed=true] { color: var(--on-accent); background: var(--accent); }
+.date-picker button:disabled { color: var(--muted); opacity: .65; }
+.date-foot { justify-content: space-between; border-top: 1px solid var(--line-2); }
+
+
+.date-trigger[data-kind=time]::before {
+  border-width: 1.6px; border-radius: 50%;
+  background: linear-gradient(currentColor,currentColor) 50% 30% / 1px 5px no-repeat,
+    linear-gradient(currentColor,currentColor) 65% 55% / 4px 1px no-repeat;
+}
+.time-picker[popover] { width: 14rem; padding: .6rem; }
+.time-picker select { width: 47%; min-height: 44px; }
+.time-picker .date-foot { margin-top: .5rem; padding-top: .4rem; }
+.action-confirm { max-width: min(26rem,calc(100vw - 2rem)); color: var(--ink); background: var(--card); border: 1px solid var(--line-2); border-radius: var(--radius-m); padding: 1.25rem; }
+.action-confirm::backdrop { background: rgb(7 8 15 / .65); }
+.action-confirm h2 { font-size: 1.15rem; margin: 0 0 1rem; }
+.action-confirm form { display: flex; gap: .5rem; justify-content: flex-end; }

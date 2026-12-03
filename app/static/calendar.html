@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmo · 일정</title>
+<link rel="icon" type="image/svg+xml" href="/static/icons/cosmo.svg"><link rel="stylesheet" href="/static/base.css"><link rel="stylesheet" href="/static/workspace.css">
+<div class="shell"><script src="/static/navigation.js"></script>
+<main class="main" data-page="calendar">
+<header class="page-head"><div><span class="eyebrow" id="month"></span><h1 id="month-title">일정</h1></div><div class="tools"><div class="bar actions"><button id="prev">이전 달</button><button id="today">오늘</button><button id="next">다음 달</button></div><button id="manual" class="primary">직접 추가</button></div></header>
+<p role="status" id="status"></p>
+<div class="grid cal-cols"><section class="card" aria-labelledby="month-title"><header><div class="actions"><label class="field inline">유형 <select id="kind"><option value="">전체</option><option value="task">할 일</option><option value="event">일정</option><option value="deadline">마감</option></select></label>
+<label class="check"><input id="show-undated" type="checkbox" checked>날짜 미정 표시</label>
+<label class="check"><input id="candidates" type="checkbox">미승인 제안 표시</label></div></header>
+<div class="week" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div><div id="grid" class="month"></div></section>
+<div class="stack-col"><section class="card"><h2>다가오는 일정</h2><ul id="upcoming" class="rows"></ul></section><section class="card" aria-labelledby="selected"><h2 id="selected"></h2><div id="items"></div></section><section id="undated-section" class="card"><h2>날짜 미정</h2><div id="undated"></div></section><section id="candidate-section" class="card black" aria-label="미승인 제안"><header><h2>미승인 제안</h2><span class="tag cand">승인 전에는 일정에 없음</span></header><div id="proposals"></div></section></div></div>
+</main></div><dialog id="editor" aria-labelledby="editor-title"></dialog><script type="module" src="/static/planner.mjs"></script></html>

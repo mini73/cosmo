@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmo · 원문 위치</title>
+<link rel="icon" type="image/svg+xml" href="/static/icons/cosmo.svg"><link rel="stylesheet" href="/static/base.css"><link rel="stylesheet" href="/static/workspace.css"><link rel="stylesheet" href="/static/evidence.css">
+<div class="shell"><script src="/static/navigation.js"></script>
+<main class="main evidence-page">
+<header class="page-head"><div><span class="eyebrow">근거 확인 <span id="source-name"></span></span><h1>원문 위치</h1></div><div class="tools"><span class="back-links"><a href="/static/search.html" id="back-search">검색으로 돌아가기</a><a id="original" hidden>원본 다운로드</a></span></div></header>
+<div class="grid ev-cols">
+<section class="paper" aria-label="원문 블록"><p id="source" role="status"></p><nav id="page-index" class="actions" aria-label="쪽 이동"></nav><p id="limits" role="status">원문을 불러오는 중입니다.</p><button id="retry-source" type="button" hidden>원문 다시 불러오기</button><ol id="blocks"></ol></section>
+<aside class="stack-col" aria-label="근거 정보">
+<section class="card source-context"><h2>이 추출 회차의 Lens 제안</h2><div id="document-proposals">제안 상태 확인 중</div></section>
+
+<section class="card source-permissions"><h2>AI 전송 권한</h2><p id="analysis-state">AI 상태 확인 중</p><details class="panel inset"><summary>이 버전의 전송 권한 설정</summary><form id="permission" class="fields" aria-label="버전별 전송 권한">
+<label>목적 <select name="purpose"><option value="ask">질문</option><option value="summary">요약</option><option value="classify">분류</option></select></label>
+<label>전송물 <select name="material"><option value="question">질문</option><option value="text">텍스트</option><option value="image">이미지</option></select></label>
+<label><input type="checkbox" name="background">배경 작업</label><div class="actions wide"><button value="allow" type="submit">현재 버전 허용</button><button value="deny">철회</button></div></form></details></section>
+<details id="doc-context" class="panel"><summary>요약·관계·제안</summary><h3>AI 생성 요약</h3><div id="doc-summaries"></div>
+<h3>근거 관계</h3><ul id="doc-relations" class="rows"></ul><h3>분류 제안</h3><p id="doc-proposals" class="muted"></p></details>
+<details class="panel"><summary>자료 설명과 사용자 편집</summary>
+<form id="edit" class="fields" aria-label="자료 설명 수정"><label>제목 <input name="title"></label>
+<label>태그 <input name="tags"></label><label>분류 <input name="classification"></label>
+<label>문서 종류 <input name="document_kind"></label><label>주제 <input name="topics"></label><label>수업 <input name="courses"></label><label>프로젝트 <input name="projects"></label><label>묶음 <input name="bundles"></label><label>제외 관계 <input name="excluded"></label>
+<label>문서일 <input type="date" name="document_date"></label><label class="wide">메모 <textarea name="note"></textarea></label>
+<label class="wide">사용자 요약 <textarea name="summary"></textarea></label><label class="wide">OCR 보정 <textarea name="ocr"></textarea></label>
+<div class="actions wide"><button type="submit">편집 저장</button><button type="button" id="undo">직전 값 복원</button><button type="button" id="reload-edit">최신 편집 열기</button></div></form>
+<form id="rule" class="fields" aria-label="수정 규칙"><label>적용 범위 <select name="scope"><option value="document">현재 문서</option><option value="classification">지정 분류</option></select></label>
+<label>대상 분류 <input name="match_class"></label><label>라벨 <input name="label" required></label><label>근거 <input name="reason" required></label>
+<label><input type="checkbox" name="excluded">제외</label><div class="actions"><button type="submit">규칙 저장</button></div></form><pre id="rules"></pre><p id="suggestions" class="muted"></p>
+<form id="merge" class="fields" aria-label="분류 이름 변경 또는 병합"><label>기존 이름 <input name="old" required></label><label>통합할 이름 <input name="new" required></label><div class="actions"><button type="submit">이름 통합</button></div></form>
+</details><details id="word-copy" class="panel" hidden><summary>Office 사본 편집</summary><form id="word-values" class="fields">
+<label>교체할 원문 <input required maxlength="1000" name="old"></label>
+<label>새 값 <input required maxlength="1000" name="new"></label>
+<div class="actions wide"><button type="submit">차이 미리보기</button></div></form><pre id="word-diff"></pre>
+<div class="actions"><button type="button" id="word-apply" disabled>확인한 사본을 새 버전으로 저장</button>
+<button type="button" id="word-cancel">취소</button></div><p role="status" id="word-status"></p></details>
+<p id="edit-status" role="status"></p><a class="intake-return" href="/">자료 수집으로 돌아가기</a></aside></div></main></div>
+<script type="module" src="/static/analysis-state.mjs"></script><script type="module" src="/static/evidence.mjs"></script></html>

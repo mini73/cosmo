@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmo · 격리 시연</title>
+<link rel="icon" type="image/svg+xml" href="/static/icons/cosmo.svg"><link rel="stylesheet" href="/static/base.css"><link rel="stylesheet" href="/static/workspace.css">
+<div class="shell"><script src="/static/navigation.js"></script>
+<main class="main">
+<header class="page-head"><div><span class="eyebrow">격리 시연</span><h1>합성 자료 시연</h1></div><div class="tools"><span class="back-links"><a href="/">자료함으로</a></span></div></header>
+<section class="card"><p class="note">이 브라우저의 시연 프로필에만 저장됩니다.</p><div class="actions"><button id="sample" class="primary">예시 3건 넣기</button>
+<label class="check"><input id="ai" type="checkbox"> 규칙 기반 모의 AI</label><label class="check"><input id="failure" type="checkbox"> 모의 3D 실패</label>
+<label class="field inline">지도 시험 점 <select id="points"><option>0</option><option>100</option><option>1000</option></select></label></div><p id="status" role="status"></p></section>
+<div class="grid c2"><div id="stage"><canvas id="canvas" aria-label="합성 시험 점"></canvas></div><section class="card"><table class="facts"><caption>시연 기능 상태</caption><tbody>
+<tr><th scope="row">예시 문서</th><td id="doc-state"></td></tr><tr><th scope="row">모의 AI</th><td id="ai-state"></td></tr><tr><th scope="row">모의 제안</th><td id="proposal-state"></td></tr><tr><th scope="row">지도</th><td id="map-state"></td></tr></tbody></table><ul id="records" class="rows"></ul><div class="actions"><button id="reset">시연 자료 초기화</button></div></section></div>
+<dialog id="confirm" aria-labelledby="reset-heading"><h2 id="reset-heading">시연 자료와 설정을 초기화할까요?</h2><form method="dialog"><button value="cancel" autofocus>취소</button><button value="reset">초기화</button></form></dialog></main></div>
+<script defer src="/static/vendor/three.min.js"></script><script type="module" src="/static/demo.mjs"></script></html>

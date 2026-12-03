@@ -1,0 +1,13 @@
+.env
+.env.*
+*.db*
+*.sqlite*
+backups/
+private/
+secrets/
+runtime/
+generated/
+__pycache__/
+*.pem
+*.key
+tokens/

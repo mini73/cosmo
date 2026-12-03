@@ -1,0 +1,115 @@
+name: gyeol-local
+services:
+  loopback:
+    image: nginx:stable-alpine@sha256:8eb2b5540eae779603cc3db84b3986a15ecb5308b54303146eee9837c137b51a
+    ports: ["127.0.0.1:8765:8080"]
+    networks: [entry, private]
+    volumes: [./loopback.conf:/etc/nginx/conf.d/default.conf:ro]
+    depends_on: [web-api]
+  web-api:
+    build: .
+    image: gyeol-app:local
+    command: ["sh", "-ec", "python -m app.bootstrap init && exec gunicorn --threads 4 --timeout 180 -b 0.0.0.0:8080 'app.web:create_app()'"]
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [private, url_access, auth_access]
+    secrets: [db_password]
+    volumes: [state:/state, parser_ipc:/ipc:ro]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8080),2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  subscription:
+    image: gyeol-app:local
+    command: ["gunicorn", "--workers", "1", "--threads", "2", "--timeout", "60", "-b", "0.0.0.0:8080", "app.subscription_service:create_service()"]
+    networks: [auth_access, auth_egress]
+    volumes: [registration:/registration]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  url-proxy:
+    image: gyeol-app:local
+    command: ["gunicorn", "-b", "0.0.0.0:8080", "app.url_proxy:app"]
+    networks: [url_access, egress]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  parser:
+    build:
+      context: .
+      dockerfile: parser/Dockerfile
+    image: gyeol-parser:local
+    network_mode: none
+    read_only: true
+    tmpfs: ["/tmp:size=640m,mode=1777"]
+    mem_limit: 1g
+    pids_limit: 96
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes: [parser_ipc:/ipc]
+  worker:
+    image: gyeol-app:local
+    command: ["python", "-m", "app.bootstrap", "worker"]
+    volumes: [state:/state:ro, parser_ipc:/ipc:ro]
+    depends_on:
+      web-api: {condition: service_healthy}
+    secrets: [db_password]
+    networks: [private]
+  maintenance:
+    image: gyeol-app:local
+    command: ["python","-m","app.maintenance"]
+    restart: on-failure
+    depends_on:
+      web-api: {condition: service_healthy}
+    networks: [private]
+    secrets: [db_password]
+    volumes: [state:/state]
+  encoder:
+    profiles: [semantic]
+    image: gyeol-local-search:g0
+    pull_policy: never
+    entrypoint: ["python", "/service.py"]
+    volumes: [./probes/search/serve.py:/service.py:ro]
+    networks: [private]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 1g
+  semantic-worker:
+    profiles: [semantic]
+    image: gyeol-app:local
+    command: ["python", "-m", "app.semantic"]
+    depends_on:
+      web-api: {condition: service_healthy}
+    secrets: [db_password]
+    networks: [private]
+  db:
+    image: pgvector/pgvector:pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes: [database:/var/lib/postgresql/data]
+    networks: [private]
+networks:
+  auth_access: {internal: true}
+  auth_egress: {}
+  egress: {}
+  url_access: {internal: true}
+  entry: {}
+  private:
+    internal: true
+volumes:
+  registration:
+  database:
+  parser_ipc:
+  state:
+secrets:
+  db_password:
+    file: ./secrets/db_password

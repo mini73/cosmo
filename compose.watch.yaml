@@ -1,0 +1,20 @@
+services:
+  watch:
+    image: gyeol-app:local
+    pull_policy: never
+    command: ["python", "-m", "app.watch"]
+    network_mode: service:loopback
+    depends_on: [loopback]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - type: bind
+        source: ${GYEOL_WATCH_DIR:?Select an existing local inbox}
+        target: /inbox
+        read_only: true
+        bind: {create_host_path: false}
+      - watch_checkpoint:/checkpoint
+volumes:
+  watch_checkpoint: {}

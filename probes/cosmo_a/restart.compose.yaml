@@ -1,0 +1,10 @@
+services:
+  db:
+    tmpfs: !reset []
+    volumes: [approval-db:/var/lib/postgresql/data]
+  product:
+    tmpfs: !reset []
+    volumes: [approval-state:/state]
+volumes:
+  approval-db: {}
+  approval-state: {}

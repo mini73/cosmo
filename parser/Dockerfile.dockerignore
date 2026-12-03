@@ -1,0 +1,7 @@
+**
+!parser/
+!parser/**
+parser/**/__pycache__/
+!app/
+app/**
+!app/links.py

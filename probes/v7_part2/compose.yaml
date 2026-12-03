@@ -1,0 +1,33 @@
+# Overlay for the v7 disposable test stack. Paths use the first compose file's directory.
+services:
+  parser:
+    environment:
+      PYTHONPATH: /srv
+      PYTHONDONTWRITEBYTECODE: '1'
+    volumes:
+      - ../../parser:/srv/parser:ro
+      - ../v7_part2:/checks:ro
+      - ../../generated:/inputs:ro
+    mem_limit: 1g
+    pids_limit: 96
+    security_opt: ["no-new-privileges:true"]
+  encoder:
+    image: gyeol-local-search:g0
+    entrypoint: [python, /service.py]
+    volumes: [../search/serve.py:/service.py:ro]
+    networks: [private]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 1g
+  product:
+    command:
+      - python
+      - -c
+      - |
+        import os
+        from app import db, web
+        db.initialize()
+        web.HOST = "127.0.0.1:" + os.environ["TRIAL_PORT"]
+        web.create_app().run(host="0.0.0.0",port=8080,debug=False)
+    volumes:
+      - ../v7_part2:/checks:ro

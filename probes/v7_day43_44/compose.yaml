@@ -1,0 +1,32 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: synthetic-test-only
+    tmpfs: [/var/lib/postgresql/data]
+    networks: [trial]
+    healthcheck:
+      test: [CMD, pg_isready, -U, postgres]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+  checks:
+    image: gyeol-app:local
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [trial]
+    read_only: true
+    tmpfs: [/tmp, /run/secrets:mode=1777]
+    environment:
+      PYTHONPATH: /srv:/srv/tests
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ../../app:/srv/app:ro
+      - ../../tests:/srv/tests:ro
+      - ../../policy.py:/srv/policy.py:ro
+      - ../assistant_g2.py:/trial/assistant_g2.py:ro
+      - ./verify.py:/trial/verify.py:ro
+    entrypoint: [sh, -ec, 'echo synthetic-test-only > /run/secrets/db_password && exec "$$@"', sh]
+    command: [sh, -ec, "python -m unittest test_subscription test_permission test_login_attempt test_readiness test_planner test_review_evidence && python /trial/verify.py && python /trial/assistant_g2.py"]
+networks:
+  trial: {internal: true}

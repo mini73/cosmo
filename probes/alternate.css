@@ -1,0 +1,8 @@
+/* Test assembly replaces presentation without changing the actions or HTTP client. */
+:root {--paper:#222333;--ink:#f6f5ff;--accent:#c3c1ff;--font:Georgia,serif;--space:1rem}
+main {max-width:72rem;margin-inline:auto}
+nav {display:flex;justify-content:flex-end;gap:1rem}
+.search-layout {grid-template-columns:1fr 2fr}
+@media(min-width:49rem){.search-layout>aside {grid-column:1;grid-row:1}.search-layout>section {grid-column:2}}
+dialog[open] {margin:1rem 1rem auto auto;max-height:85vh;max-width:min(38rem,85vw);overflow:auto}
+@media(max-width:48rem){.search-layout {display:flex;flex-direction:column-reverse}}

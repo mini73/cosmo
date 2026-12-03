@@ -1,0 +1,73 @@
+.search-page { gap: 16px; }
+#find .search-bar {
+  display: flex; align-items: center; gap: 10px; padding: 4px 5px 4px 18px;
+  min-height: 46px; background: var(--lunar); border-radius: 999px; color: var(--lunar-ink);
+}
+.search-bar:focus-within { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+#find .search-bar #q {
+  flex: 1; width: 0; min-width: 0; min-height: 44px; padding: 0 4px;
+  background: transparent; border: 0; color: var(--lunar-ink); outline: 0;
+}
+.search-bar #q::placeholder { color: var(--lunar-muted); }
+.search-filters { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: 12px; }
+.search-filters > label, .filter-more > summary {
+  display: inline-flex; flex-flow: row nowrap; align-items: center; gap: 6px; min-height: 44px;
+  box-sizing: border-box; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: var(--field); color: var(--ink); font-size: .8125rem; font-weight: 600;
+}
+#find .search-filters > label :is(input,select) {
+  width: 6.6em; min-height: 44px; border: 0; padding: 0 4px; background: transparent;
+}
+#find .search-filters > label input { width: 4.6em; }
+.filter-more > summary { cursor: pointer; }
+.filter-more > summary::after { content: "▾"; color: var(--muted); }
+.filter-more[open] { width: 100%; }
+.filter-more[open] > summary, .filter-more .fields { margin-bottom: 12px; }
+.search-notice { display: flex; align-items: center; gap: 8px; }
+.search-page #message { margin: 0; padding: 0; background: none; border: 0; }
+.search-page .search-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
+.search-page .search-layout > .card { padding: 20px; }
+.search-page .search-layout > section > header { align-items: center; margin-bottom: 12px; }
+.search-page #exact:empty::after, .search-page #similar:empty::after { content: none; }
+.search-page .results { gap: 8px; }
+.search-page .results li {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  min-height: 44px; box-sizing: border-box;
+  align-items: center; column-gap: 8px; padding: 8px 12px; background: var(--card); border-radius: var(--radius-s);
+}
+.search-page .results li:has([aria-pressed="true"]) { background: var(--card-2); border-color: var(--accent-2); }
+.search-page .results li button {
+  min-height: auto; padding: 0; font-size: .875rem; line-height: 1.42; overflow-wrap: anywhere;
+}
+.search-page .results li button::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-s); }
+.search-page .results li:focus-within { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.search-page .results li button:focus-visible { outline: 0; }
+.search-page .results li small { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right; color: var(--muted); }
+.search-page .results li p {
+  grid-column: 1/-1; margin: 2px 0 0; font-size: .8125rem; line-height: 1.5;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+#related { margin-top: 12px; }
+#preview { display: grid; align-content: start; gap: 10px; }
+.preview-kicker { display: flex; align-items: baseline; gap: 8px; color: var(--lunar-muted); }
+#preview .preview-kicker h2, #preview .preview-kicker span { margin: 0; font-size: .8125rem; }
+.search-page #preview h3 { font-size: 1.2rem; }
+.search-page #preview #excerpt { padding: 0; margin: 0; white-space: pre-line; }
+#preview .preview-policy, #preview #result-meta, #preview #preview-query {
+  font-size: .8125rem; color: var(--lunar-muted); margin: 0; overflow-wrap: anywhere;
+}
+#preview .preview-policy { padding-top: 10px; border-top: 1px solid #c7cadd; }
+#preview .preview-policy a { display: inline-flex; align-items: center; min-height: 44px; }
+#preview .preview-secondary > :is(a,button) { font-size: .8125rem; }
+@media(max-width:48rem) {
+  .search-page .search-layout { grid-template-columns: 1fr; }
+  .search-page .results li { grid-template-columns: minmax(0,1fr); }
+  .search-page .results li small { text-align: left; }
+  .search-page .search-layout > .card { padding: 14px; }
+  #preview { position: static; }
+}
+.search-layout:is([data-state="pending"],[data-state="error"]) .results li {
+  border-style: dashed; color: var(--muted);
+}
+
+#dispatch-content { max-block-size: 22rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }

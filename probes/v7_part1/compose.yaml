@@ -1,0 +1,61 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    tmpfs: [/var/lib/postgresql/data]
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+  parser:
+    image: gyeol-parser:local
+    network_mode: none
+    read_only: true
+    tmpfs: ["/tmp:size=640m,mode=1777"]
+    cap_drop: [ALL]
+    volumes: [ipc:/ipc]
+  url-proxy:
+    image: gyeol-app:local
+    networks: [private]
+    volumes: [./url_fixture.py:/fixture.py:ro]
+    command: [python, /fixture.py]
+  product:
+    image: gyeol-app:local
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: /srv
+      TRIAL_PORT: ${TRIAL_PORT:?}
+    secrets: [db_password]
+    networks: [private, browser]
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:${TRIAL_PORT}:8080"]
+    volumes:
+      - ../../app:/srv/app:ro
+      - ipc:/ipc:ro
+      - ./verify_backup.py:/trial/verify_backup.py:ro
+    tmpfs: ["/state:mode=1777"]
+    command:
+      - python
+      - -c
+      - |
+        import os
+        from datetime import date
+        from app import db, web
+        db.initialize()
+        web.HOST = "127.0.0.1:" + os.environ["TRIAL_PORT"]
+        web.create_app(planner_today=lambda: date(2026, 12, 4)).run(host="0.0.0.0",port=8080)
+networks:
+  private:
+    internal: true
+  browser: {}
+volumes:
+  ipc: {}
+secrets:
+  db_password:
+    environment: TRIAL_DB_PASSWORD

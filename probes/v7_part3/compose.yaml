@@ -1,0 +1,4 @@
+services:
+  product:
+    volumes:
+      - ../v7_part3:/checks:ro

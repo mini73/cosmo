@@ -1,0 +1,9 @@
+services:
+  db:
+    tmpfs: !reset []
+    volumes: [trial-db:/var/lib/postgresql/data]
+  product:
+    volumes:
+      - ..:/checks:ro
+volumes:
+  trial-db: {}

@@ -1,0 +1,40 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cosmo · Lens 비서</title>
+<link rel="icon" type="image/svg+xml" href="/static/icons/cosmo.svg"><link rel="stylesheet" href="/static/base.css"><link rel="stylesheet" href="/static/workspace.css"><link rel="stylesheet" href="/static/lens.css">
+<div class="shell v6-workspace"><script src="/static/navigation.js"></script>
+<main class="main" data-page="brief">
+<header class="page-head"><div><h1><span class="lens-title"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11.5" cy="12" r="8" fill="none" stroke="#f2c66d" stroke-width="2"></circle><circle cx="13" cy="10.5" r="3.2" fill="#f2c66d"></circle></svg>Lens 비서</span></h1></div><div id="domain-tabs" role="group" aria-label="분야"></div><label class="domain-select">분야 <select id="domain"><option>전체</option><option>공부</option><option>과제</option><option>업무</option><option>개인</option></select></label></header>
+<div class="planner-notice"><p id="planner-load" role="status">Lens 제안과 일정을 불러오는 중입니다.</p><button id="planner-retry" hidden type="button">다시 불러오기</button></div><p role="status" id="status"></p>
+
+<nav class="lens-tiles" aria-label="전체 요약">
+  <a class="lens-tile pending" href="#lens-tools" id="pending-link">
+    <span class="tile-label"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11.5" cy="12" r="8" fill="none" stroke="#f2c66d" stroke-width="2"></circle><circle cx="13" cy="10.5" r="3.2" fill="#f2c66d"></circle></svg> 검토 대기 <small id="pending-hint"></small></span>
+    <b id="pending">—</b><span class="tile-note">Lens 제안 · 승인 전</span>
+  </a>
+  <a class="lens-tile" id="next-deadline" href="#items-heading">
+    <span class="tile-label"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 11V1.5h7.5L8 4.5l1.5 3H3" fill="#ff8fb1" stroke="#ff8fb1" stroke-width="1.2" stroke-linejoin="round"></path></svg> 예정된 마감 <small class="seven"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M8 14.5h8"></path><path d="M8 13v3M16 13v3"></path></svg> 향후 7일</small></span>
+    <span><b id="deadline-number">—</b> 건</span>
+    <span class="tile-note nearest">가장 가까운 <strong id="due-days">—</strong> <span id="deadline-label">—</span></span>
+  </a>
+  <a class="lens-tile" href="/static/calendar.html">
+    <span class="tile-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"></path></svg> 확정 <span class="tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M9 3v4M15 3v4"></path><circle cx="15.5" cy="15" r="1.6" fill="currentColor" stroke="none"></circle></svg></span></span>
+    <b id="confirmed-count">—</b><span class="tile-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"></circle><path d="M8 12.5l2.7 2.7L16 10" stroke="#0c1f1c" stroke-width="2.2"></path></svg> 완료 <span id="done-count">—</span></span>
+  </a>
+</nav>
+
+<section id="domain-preview" class="card" hidden><img alt="" width="560" height="236"><h2></h2><p>준비 중입니다.</p></section>
+<header id="assignment-head" hidden><button id="return-overview" type="button">← 전체</button><h2>과제 · 제출 전 점검</h2><span>체크는 준비 여부만 기록합니다. 학교 제출은 따로 확인하세요.</span></header>
+<div class="lens-layout">
+<section class="card lens-confirmed"><header><h2 id="items-heading">다가오는 일</h2><span id="summary"></span><a href="/static/calendar.html" aria-label="확정 항목 전체를 일정에서 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"></path></svg>일정</a></header>
+<button id="assignment-shortcut" type="button" hidden></button><div id="items"></div></section>
+<aside id="task-source" class="card" hidden aria-label="과제 원문"><header><h2>과제 원문</h2><button id="close-task-source" type="button" hidden aria-label="원문 닫기">×</button></header><div id="task-excerpt"></div></aside>
+<details id="lens-tools" open><summary>자료와 대화 · Lens 제안</summary><div class="lens-columns">
+<section class="card lens-chat"><h2><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></svg>자료와 대화</h2>
+<form id="chat"><label for="question" class="vh">자료에 질문</label><div><input id="question" placeholder="자료에 질문하기" required maxlength="2000" autocomplete="off"><button type="submit" disabled>질문</button></div><p id="question-reason"></p></form>
+<details id="local-tools"><summary>자료 권한 · 저장된 대화</summary><div class="model-state"><span id="analysis-state" role="status">AI 상태 확인 중</span> <a href="/static/settings.html">설정에서 보기</a></div><div class="source-choice"><label for="source">검토할 자료</label><select id="source"></select><button id="permit" disabled>자료 허용</button></div>
+<details class="panel inset"><summary>질문 예시</summary><div id="starters"></div></details>
+<h3>저장된 로컬 대화</h3><div id="messages"></div>
+<div class="actions"><a href="/static/search.html#history-toggle">저장한 AI 답변</a><a href="/static/search.html#analysis">분석 및 전송 설정</a></div></details></section>
+<section class="card lens-proposals"><header><h2 id="proposal-heading"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11.5" cy="12" r="8" fill="none" stroke="#f2c66d" stroke-width="2"></circle><circle cx="13" cy="10.5" r="3.2" fill="#f2c66d"></circle></svg>Lens 제안 <small id="proposal-scope"></small></h2><span class="tag cand">승인하면 일정에 들어감</span></header><div id="proposals"></div>
+<details class="panel inset" id="review-history" hidden><summary>제안 기록</summary><div id="past-proposals"></div></details></section>
+</div></details></div>
+</main></div><dialog id="editor" aria-labelledby="editor-title"></dialog><script type="module" src="/static/analysis-state.mjs"></script><script type="module" src="/static/planner.mjs"></script></html>
